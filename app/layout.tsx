@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
+import MobileNav from "@/components/MobileNav";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,16 +21,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full`}>
-      <body className="bg-notion-bg text-text-primary h-full flex overflow-hidden">
+      <body className="bg-notion-bg text-text-primary h-full flex flex-col md:flex-row overflow-hidden">
         <Sidebar />
-        <main className="flex-1 overflow-y-auto overflow-x-hidden relative scroll-smooth">
-          {/* Container that allows space for the 720px doc + 280px margin comments */}
-          <div className="max-w-[1040px] mx-auto pt-20 pb-40 px-6 lg:pr-[320px]">
-            <div className="w-full max-w-[720px]">
-              {children}
+        <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+          <MobileNav />
+          <main className="flex-1 overflow-y-auto overflow-x-hidden relative scroll-smooth">
+            {/* Container that allows space for the 720px doc + 280px margin comments */}
+            <div className="max-w-[1040px] mx-auto pt-10 md:pt-20 pb-40 px-4 md:px-6 lg:pr-[320px]">
+              <div className="w-full max-w-[720px]">
+                {children}
+              </div>
             </div>
-          </div>
-        </main>
+          </main>
+        </div>
       </body>
     </html>
   );

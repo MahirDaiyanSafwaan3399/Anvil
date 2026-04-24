@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { clsx } from "clsx";
 import QuestionBlock from "@/components/QuestionBlock";
 import RoadmapSection from "@/components/RoadmapSection";
+import MiniNotion from "@/components/MiniNotion";
 import { db } from "@/lib/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
@@ -442,7 +443,11 @@ export default function ValidatePage() {
               </div>
             </div>
           ) : roadmap ? (
-            <RoadmapSection data={roadmap} onPublish={publishToArena} />
+            <div className="space-y-20">
+              <RoadmapSection data={roadmap} onPublish={publishToArena} />
+              <hr className="border-t border-notion-border" />
+              <MiniNotion />
+            </div>
           ) : null}
         </section>
       )}

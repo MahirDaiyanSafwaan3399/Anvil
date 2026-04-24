@@ -5,7 +5,7 @@ export async function POST(req: Request) {
   try {
     const { brief, answers } = await req.json();
 
-    const prompt = `You are a senior startup strategist. Based on the founder's answers, generate a brutal, realistic 90-day validation roadmap.
+    const prompt = `You are a senior startup strategist and VC. Based on the founder's answers, generate a sophisticated, visually-mappable 90-day strategic roadmap.
 
 FOUNDER'S BRIEF:
 Product: ${brief.product}
@@ -18,13 +18,18 @@ ${JSON.stringify(answers, null, 2)}
 Respond ONLY with a JSON object in the following format:
 {
   "scores": {
-    "marketClarity": number, // 0-100
+    "marketClarity": number, 
     "competitiveAwareness": number,
     "businessViability": number,
     "founderReadiness": number
   },
   "overallScore": number,
   "summary": "string (2 sentences)",
+  "mermaidFlow": "string (Valid Mermaid.js flowchart syntax: graph TD; A[Start] --> B[...])",
+  "marketInsights": {
+    "competitorStrategies": "string (brutal analysis of what incumbents do to win)",
+    "marketGap": "string (the specific opening the founder can exploit)"
+  },
   "phases": [
     {
       "title": "DAYS 1—30",
@@ -48,6 +53,12 @@ Respond ONLY with a JSON object in the following format:
       "warning": "string"
     }
   ],
+  "contentPlan": {
+    "coreNarrative": "string",
+    "channels": ["string", "string"],
+    "firstCampaign": "string"
+  },
+  "futureStrategy": "string (how this scales from 0 to 1 and beyond)",
   "acquisition": {
     "channel": "string",
     "reasoning": "string",
@@ -57,12 +68,11 @@ Respond ONLY with a JSON object in the following format:
   "blindSpots": ["string", "string", "string"]
 }
 
-Ensure the roadmap is highly specific to their answers. No generic advice.`;
+The mermaidFlow should represent the 'Path to Traction'. Keep labels short.
+Ensure the strategic advice is advanced and actionable.`;
 
     const result = await model.generateContent(prompt);
     let text = result.response.text().trim();
-    
-    // Remove markdown code blocks if present
     text = text.replace(/```json/g, "").replace(/```/g, "").trim();
 
     return NextResponse.json(JSON.parse(text));
