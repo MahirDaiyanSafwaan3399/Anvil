@@ -1,0 +1,26 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Ideas collection: public read and create
+    match /ideas/{ideaId} {
+      allow read: if true;
+      allow create: if true;
+      // Allow incrementing upvotes and challengesCount
+      allow update: if request.resource.data.diff(resource.data).affectedKeys()
+        .hasOnly(['upvotes', 'challengesCount']);
+    }
+
+    // Challenges collection: public read and create
+    match /challenges/{challengeId} {
+      allow read: if true;
+      allow create: if true;
+    }
+    
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
