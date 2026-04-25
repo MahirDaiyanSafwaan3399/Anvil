@@ -127,7 +127,7 @@ export default function ValidatePage() {
   return (
     <div className="space-y-20 pb-40">
       {/* Progress Breadcrumbs */}
-      <div className="flex items-center gap-4 text-[13px] inter-ui font-medium text-text-placeholder">
+      <div className="flex items-center gap-4 text-[14px] inter-ui font-medium text-text-placeholder">
         <span className={clsx(currentStage === "brief" ? "text-amber-500" : "text-success")}>
           {validated["brief"] ? "✓ " : ""}The Brief
         </span>
@@ -160,24 +160,24 @@ export default function ValidatePage() {
 
       {/* Section 0: The Brief */}
       <section className="space-y-8">
-        <header className="space-y-2">
-          <h2 className="text-[20px] font-bold mono-doc flex items-center gap-2">
+        <header className="space-y-3">
+          <h2 className="text-[28px] font-bold mono-doc flex items-center gap-2">
             📋 The Brief
           </h2>
-          <p className="text-[14px] text-text-secondary mono-doc leading-relaxed">
+          <p className="text-[18px] text-text-secondary mono-doc leading-relaxed">
             Answer three questions to begin. Write clearly.<br />
             Vague answers produce vague roadmaps.
           </p>
         </header>
 
         <div className="space-y-10">
-          <div className="space-y-2">
-            <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-widest inter-ui">
+          <div className="space-y-4">
+            <p className="text-[15px] font-semibold text-text-secondary uppercase tracking-widest inter-ui">
               What does your product do?
             </p>
             <textarea
               placeholder="One sentence. No jargon. If your grandmother can't understand it, rewrite it."
-              className="w-full min-h-[60px] py-2 text-[15px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all resize-none"
+              className="w-full min-h-[80px] py-2 text-[18px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all resize-none"
               value={brief.product}
               onChange={(e) => handleBriefChange("product", e.target.value)}
               disabled={currentStage !== "brief"}
@@ -187,13 +187,13 @@ export default function ValidatePage() {
             </p>
           </div>
 
-          <div className="space-y-2">
-            <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-widest inter-ui">
+          <div className="space-y-4">
+            <p className="text-[15px] font-semibold text-text-secondary uppercase tracking-widest inter-ui">
               Who is it for?
             </p>
             <textarea
               placeholder="Be specific. 'Everyone' is not an answer."
-              className="w-full min-h-[60px] py-2 text-[15px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all resize-none"
+              className="w-full min-h-[80px] py-2 text-[18px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all resize-none"
               value={brief.audience}
               onChange={(e) => handleBriefChange("audience", e.target.value)}
               disabled={currentStage !== "brief"}
@@ -203,13 +203,13 @@ export default function ValidatePage() {
             </p>
           </div>
 
-          <div className="space-y-2">
-            <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-widest inter-ui">
+          <div className="space-y-4">
+            <p className="text-[15px] font-semibold text-text-secondary uppercase tracking-widest inter-ui">
               What problem does it solve?
             </p>
             <textarea
               placeholder="Describe the pain, not the solution."
-              className="w-full min-h-[60px] py-2 text-[15px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all resize-none"
+              className="w-full min-h-[80px] py-2 text-[18px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all resize-none"
               value={brief.problem}
               onChange={(e) => handleBriefChange("problem", e.target.value)}
               disabled={currentStage !== "brief"}
@@ -219,13 +219,13 @@ export default function ValidatePage() {
             </p>
           </div>
 
-          <div className="space-y-2">
-            <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-widest inter-ui">
+          <div className="space-y-4">
+            <p className="text-[15px] font-semibold text-text-secondary uppercase tracking-widest inter-ui">
               What should we call you?
             </p>
             <input
               placeholder="Your name or handle"
-              className="w-full py-2 text-[15px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all"
+              className="w-full py-2 text-[18px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all"
               value={brief.name}
               onChange={(e) => handleBriefChange("name", e.target.value)}
               disabled={currentStage !== "brief"}
@@ -251,14 +251,14 @@ export default function ValidatePage() {
       )}>
         <header className="space-y-4">
           <div className="space-y-1">
-            <h2 className="text-[20px] font-bold mono-doc flex items-center gap-2">
+            <h2 className="text-[28px] font-bold mono-doc flex items-center gap-2">
               🏪 Market Reality
             </h2>
-            <p className="text-[11px] font-bold text-amber-500 inter-ui uppercase tracking-widest">
+            <p className="text-[12px] font-bold text-amber-500 inter-ui uppercase tracking-widest">
               ROUND 01 OF 03
             </p>
           </div>
-          <p className="text-[14px] text-text-secondary mono-doc leading-relaxed">
+          <p className="text-[18px] text-text-secondary mono-doc leading-relaxed">
             These questions have no right answer. They have<br />
             shallow answers and specific answers. We only<br />
             accept specific.
@@ -322,7 +322,7 @@ export default function ValidatePage() {
       )}>
         <header className="space-y-4">
           <div className="space-y-1">
-            <h2 className="text-[20px] font-bold mono-doc flex items-center gap-2">
+            <h2 className="text-[28px] font-bold mono-doc flex items-center gap-2">
               💰 Business Viability
             </h2>
             <p className="text-[11px] font-bold text-amber-500 inter-ui uppercase tracking-widest">
@@ -383,7 +383,7 @@ export default function ValidatePage() {
       )}>
         <header className="space-y-4">
           <div className="space-y-1">
-            <h2 className="text-[20px] font-bold mono-doc flex items-center gap-2">
+            <h2 className="text-[28px] font-bold mono-doc flex items-center gap-2">
               🧠 Founder Fit
             </h2>
             <p className="text-[11px] font-bold text-amber-500 inter-ui uppercase tracking-widest">

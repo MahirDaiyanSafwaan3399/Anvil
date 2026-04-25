@@ -175,14 +175,6 @@ export default function Sidebar() {
         </nav>
 
         <div className="p-4 mt-auto border-t border-[#333333]/30">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-2 h-2 bg-success rounded-full animate-pulse" />
-            <span className="text-[10px] text-text-subtle font-medium inter-ui">Gemini 3 Flash Active</span>
-          </div>
-          <p className="text-[10px] text-text-subtle/60 inter-ui leading-tight">
-            Anvil Workspace v2.4<br />
-            Built for High Friction
-          </p>
         </div>
       </aside>
     </>

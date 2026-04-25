@@ -45,14 +45,14 @@ export default function QuestionBlock({
 
   return (
     <div className={clsx(
-      "relative space-y-4 transition-opacity duration-500",
+      "relative space-y-6 transition-opacity duration-500",
       disabled ? "opacity-30 pointer-events-none" : "opacity-100"
     )}>
-      <div className="space-y-2">
-        <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-widest inter-ui">
+      <div className="space-y-4">
+        <p className="text-[15px] font-semibold text-text-secondary uppercase tracking-widest inter-ui">
           {label}
         </p>
-        <p className="text-[15px] font-bold mono-doc leading-relaxed">
+        <p className="text-[22px] font-bold mono-doc leading-relaxed">
           {question}
         </p>
       </div>
@@ -64,7 +64,7 @@ export default function QuestionBlock({
           placeholder={placeholder}
           disabled={result?.status === "VALIDATED" || isSubmitting}
           className={clsx(
-            "w-full min-h-[120px] py-2 text-[15px] mono-doc resize-none border-b border-transparent transition-all",
+            "w-full min-h-[160px] py-2 text-[18px] mono-doc resize-none border-b border-transparent transition-all",
             "focus:border-amber-500/50 placeholder:text-text-placeholder",
             result?.status === "VALIDATED" && "text-text-secondary cursor-default"
           )}
@@ -73,7 +73,7 @@ export default function QuestionBlock({
         {result?.status !== "VALIDATED" && (
           <div className="flex items-center justify-between mt-2">
             <span className={clsx(
-              "text-[11px] mono-doc",
+              "text-[12px] mono-doc",
               wordCount === 0 ? "text-text-placeholder" : 
               wordCount < minWords ? "text-amber-500" : "text-success"
             )}>
@@ -83,14 +83,14 @@ export default function QuestionBlock({
             {isMinMet && !isSubmitting && (
               <button
                 onClick={handleSubmit}
-                className="px-3 py-1 bg-amber-500/10 text-amber-500 text-[11px] font-bold inter-ui rounded-[4px] hover:bg-amber-500 hover:text-notion-bg transition-all animate-in fade-in slide-in-from-bottom-2"
+                className="px-4 py-2 bg-amber-500/10 text-amber-500 text-[13px] font-bold inter-ui rounded-[4px] hover:bg-amber-500 hover:text-notion-bg transition-all animate-in fade-in slide-in-from-bottom-2"
               >
                 SUBMIT ANSWER
               </button>
             )}
 
             {isSubmitting && (
-              <span className="text-[11px] text-amber-500 mono-doc animate-pulse">
+              <span className="text-[13px] text-amber-500 mono-doc animate-pulse">
                 EVALUATING...
               </span>
             )}
