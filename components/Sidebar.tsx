@@ -4,30 +4,30 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
-import { 
-  Search, 
-  Home, 
-  Inbox, 
-  FilePlus, 
-  ShieldCheck, 
-  Map, 
-  Settings, 
+import {
+  Search,
+  Home,
+  Inbox,
+  FilePlus,
+  ShieldCheck,
+  Map,
+  Settings,
   MoreHorizontal,
   ChevronDown,
   User,
   X
 } from "lucide-react";
 
-const SidebarItem = ({ 
-  href, 
-  icon: Icon, 
-  label, 
+const SidebarItem = ({
+  href,
+  icon: Icon,
+  label,
   active,
   badge
-}: { 
-  href: string; 
-  icon: any; 
-  label: string; 
+}: {
+  href: string;
+  icon: any;
+  label: string;
   active: boolean;
   badge?: string;
 }) => (
@@ -35,8 +35,8 @@ const SidebarItem = ({
     href={href}
     className={clsx(
       "group flex items-center justify-between px-3 py-1.5 rounded-[4px] text-[13px] transition-all duration-200 inter-ui font-medium",
-      active 
-        ? "bg-notion-active text-text-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]" 
+      active
+        ? "bg-notion-active text-text-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]"
         : "text-text-secondary hover:bg-notion-hover hover:text-text-primary"
     )}
   >
@@ -74,7 +74,7 @@ export default function Sidebar() {
     <>
       {/* Mobile Overlay */}
       {isMobileOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/60 z-40 md:hidden animate-in fade-in duration-300"
           onClick={() => setIsMobileOpen(false)}
         />
@@ -96,7 +96,7 @@ export default function Sidebar() {
                 <span className="text-[10px] text-text-subtle inter-ui mt-1">Founder Plan</span>
               </div>
             </div>
-            <button 
+            <button
               onClick={() => setIsMobileOpen(false)}
               className="md:hidden p-1 hover:bg-notion-hover rounded"
             >
@@ -107,26 +107,26 @@ export default function Sidebar() {
         </div>
 
         <nav className="flex-1 px-2 space-y-0.5 overflow-y-auto">
-          <SidebarItem 
-            href="/search" 
-            icon={Search} 
-            label="Search" 
-            active={pathname === "/search"} 
+          <SidebarItem
+            href="/search"
+            icon={Search}
+            label="Search"
+            active={pathname === "/search"}
           />
-          <SidebarItem 
-            href="/inbox" 
-            icon={Inbox} 
-            label="Inbox" 
-            active={pathname === "/inbox"} 
+          <SidebarItem
+            href="/inbox"
+            icon={Inbox}
+            label="Inbox"
+            active={pathname === "/inbox"}
             badge="1"
           />
-          <SidebarItem 
-            href="/" 
-            icon={Home} 
-            label="Home" 
-            active={pathname === "/"} 
+          <SidebarItem
+            href="/"
+            icon={Home}
+            label="Home"
+            active={pathname === "/"}
           />
-          
+
           <div className="mt-8 mb-2 px-3 flex items-center justify-between">
             <p className="text-[11px] font-bold text-text-subtle/50 uppercase tracking-[0.1em] inter-ui">
               WORKSPACE
@@ -134,23 +134,23 @@ export default function Sidebar() {
             <MoreHorizontal className="w-3.5 h-3.5 text-text-subtle/30" />
           </div>
 
-          <SidebarItem 
-            href="/validate" 
-            icon={FilePlus} 
-            label="New Validation" 
-            active={pathname === "/validate"} 
+          <SidebarItem
+            href="/validate"
+            icon={FilePlus}
+            label="New Validation"
+            active={pathname === "/validate"}
           />
-          <SidebarItem 
-            href="/roadmap" 
-            icon={Map} 
-            label="Active Roadmap" 
-            active={pathname === "/roadmap"} 
+          <SidebarItem
+            href="/roadmap"
+            icon={Map}
+            label="Active Roadmap"
+            active={pathname === "/roadmap"}
           />
-          <SidebarItem 
-            href="/arena" 
-            icon={ShieldCheck} 
-            label="The Arena" 
-            active={pathname.startsWith("/arena")} 
+          <SidebarItem
+            href="/arena"
+            icon={ShieldCheck}
+            label="The Arena"
+            active={pathname.startsWith("/arena")}
           />
 
           <div className="mt-auto pt-8">
@@ -159,17 +159,17 @@ export default function Sidebar() {
                 SETTINGS
               </p>
             </div>
-            <SidebarItem 
-              href="/settings" 
-              icon={Settings} 
-              label="Settings" 
-              active={pathname === "/settings"} 
+            <SidebarItem
+              href="/settings"
+              icon={Settings}
+              label="Settings"
+              active={pathname === "/settings"}
             />
-            <SidebarItem 
-              href="/profile" 
-              icon={User} 
-              label="Public Profile" 
-              active={pathname === "/profile"} 
+            <SidebarItem
+              href="/profile"
+              icon={User}
+              label="Public Profile"
+              active={pathname === "/profile"}
             />
           </div>
         </nav>

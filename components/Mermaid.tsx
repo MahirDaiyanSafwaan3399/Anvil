@@ -23,19 +23,28 @@ mermaid.initialize({
 
 export default function Mermaid({ chart }: { chart: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const cleanChart = chart.replace(/```mermaid/g, "").replace(/```/g, "").trim();
 
   useEffect(() => {
-    if (ref.current) {
-      mermaid.contentLoaded();
-      // Force re-render for dynamic content
-      ref.current.removeAttribute("data-processed");
-      mermaid.init(undefined, ref.current);
+    if (ref.current && cleanChart) {
+      try {
+        mermaid.contentLoaded();
+        // Force re-render for dynamic content
+        ref.current.removeAttribute("data-processed");
+        mermaid.init(undefined, ref.current);
+      } catch (e) {
+        console.error("Mermaid rendering failed:", e);
+      }
     }
-  }, [chart]);
+  }, [cleanChart]);
 
   return (
-    <div className="mermaid bg-[#1F1F1F] p-6 rounded-[4px] border border-[#333333]/50 overflow-hidden" ref={ref}>
-      {chart}
+    <div 
+      key={cleanChart}
+      className="mermaid bg-[#1F1F1F] p-6 rounded-[4px] border border-[#333333]/50 overflow-hidden min-h-[100px] flex items-center justify-center" 
+      ref={ref}
+    >
+      {cleanChart}
     </div>
   );
 }

@@ -68,7 +68,13 @@ Respond ONLY with a JSON object in the following format:
   "blindSpots": ["string", "string", "string"]
 }
 
-The mermaidFlow should represent the 'Path to Traction'. Keep labels short.
+The mermaidFlow should represent the 'Path to Traction'. 
+Rules for Mermaid:
+1. Start with 'graph TD;'.
+2. Use ONLY simple alphanumeric IDs (e.g., A, B, C).
+3. YOU MUST use double quotes for EVERY label: A["Label Here"] --> B["Next Step"].
+4. Avoid any special characters like &, #, (, ) inside labels.
+5. Do not use Markdown backticks.
 Ensure the strategic advice is advanced and actionable.`;
 
     const result = await model.generateContent(prompt);
