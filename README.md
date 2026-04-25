@@ -1,8 +1,6 @@
-# Anvil ⚒️ — The Strategic Command Center for Founders
+# Anvil — The Strategic Command Center for Founders
 
 Anvil is a professional, document-first startup idea validation platform designed to transform raw ideas into battle-hardened business strategies. Inspired by the Notion aesthetic and powered by **Gemini 3 Flash**, Anvil forces founders to confront the hardest questions about their market, business model, and personal fit.
-
-![Anvil Banner](https://via.placeholder.com/1200x600/191919/F97316?text=ANVIL+—+STRATEGIC+WORKSPACE)
 
 ---
 
