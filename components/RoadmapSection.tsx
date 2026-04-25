@@ -89,7 +89,7 @@ ${data.marketInsights.competitorStrategies}
 ## UNEXPLOITED MARKET GAP
 ${data.marketInsights.marketGap}
 
-## THE 90-DAY PLAN
+## THE 3-WEEK PLAN
 ${data.phases.map(p => `
 ### ${p.title}: ${p.headline}
 Tasks:

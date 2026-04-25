@@ -5,7 +5,7 @@ export async function POST(req: Request) {
   try {
     const { brief, answers } = await req.json();
 
-    const prompt = `You are a senior startup strategist and VC. Based on the founder's answers, generate a sophisticated, visually-mappable 90-day strategic roadmap.
+    const prompt = `You are a senior startup strategist and VC. Based on the founder's answers, generate a sophisticated, visually-mappable 21-day strategic roadmap.
 
 FOUNDER'S BRIEF:
 Product: ${brief.product}
@@ -40,21 +40,21 @@ Respond ONLY with a JSON object in the following format:
   },
   "phases": [
     {
-      "title": "DAYS 1—30",
+      "title": "WEEK 1",
       "headline": "string",
       "tasks": ["string", "string", "string", "string", "string"],
       "metric": "string",
       "warning": "string"
     },
     {
-      "title": "DAYS 31—60",
+      "title": "WEEK 2",
       "headline": "string",
       "tasks": ["string", "string", "string", "string", "string"],
       "metric": "string",
       "warning": "string"
     },
     {
-      "title": "DAYS 61—90",
+      "title": "WEEK 3",
       "headline": "string",
       "tasks": ["string", "string", "string", "string", "string"],
       "metric": "string",

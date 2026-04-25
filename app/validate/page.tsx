@@ -406,7 +406,7 @@ export default function ValidatePage() {
             {validated["founder1"] && (
               <QuestionBlock
                 label="Question 2 of 2"
-                question={questions?.founder?.[1] || "What is your plan for the first 30 days?"}
+                question={questions?.founder?.[1] || "What is your plan for the first 7 days?"}
                 placeholder="Be specific. Names, places, or numbers."
                 minWords={80}
                 onValidate={(ans) => onQuestionValidate("founder2", ans, questions?.founder?.[1] || "Founder question 2")}

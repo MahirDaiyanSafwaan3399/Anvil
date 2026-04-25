@@ -124,7 +124,7 @@ export default function LandingPage() {
         />
         <FeatureCard 
           icon={Compass}
-          title="30/60/90 Roadmap"
+          title="3-Week Roadmap"
           desc="Custom tactical maneuvers generated from your specific answers. Real metrics, no fluff."
         />
         <FeatureCard 
