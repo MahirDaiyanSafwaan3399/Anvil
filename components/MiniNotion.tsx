@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { clsx } from "clsx";
 import { 
   Plus, 
@@ -14,7 +14,10 @@ import {
   Heading2,
   ListTodo,
   Square,
-  MoreVertical
+  MoreVertical,
+  Cpu,
+  Zap,
+  PenLine
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -29,16 +32,16 @@ interface Block {
 
 export default function MiniNotion() {
   const [blocks, setBlocks] = useState<Block[]>([
-    { id: "1", type: "h2", content: "Executive Strategy Scratchpad" },
-    { id: "2", type: "text", content: "Use this space to refine your plans. Type '/' for commands or use the floating toolbar below." },
-    { id: "3", type: "callout", content: "Strategic Tip: Deep clarity on your 'Unfair Advantage' is the difference between a project and a business." },
+    { id: "1", type: "h2", content: "EXECUTIVE STRATEGY SCRATCHPAD" },
+    { id: "2", type: "text", content: "Use this space to refine your plans. Type '/' for commands or use the tactical toolbar below." },
+    { id: "3", type: "callout", content: "STRATEGIC FORGE: Every word written here should increase your conviction or expose a weakness." },
   ]);
 
   const addBlock = (type: BlockType = "text") => {
     const newBlock: Block = {
       id: Math.random().toString(36).substr(2, 9),
       type,
-      content: type === "table" ? [["Phase", "Action Item"], ["", ""]] : "",
+      content: type === "table" ? [["PHASE", "ACTION ITEM"], ["", ""]] : "",
       checked: false
     };
     setBlocks([...blocks, newBlock]);
@@ -60,9 +63,8 @@ export default function MiniNotion() {
     const block = blocks.find(b => b.id === id);
     if (!block || !block.content || block.type === "table") return;
 
-    // Call AI to expand the thought
     const originalContent = block.content;
-    updateBlock(id, originalContent + "...");
+    updateBlock(id, originalContent + " [ANALYSE...]");
     
     try {
       const res = await fetch("/api/evaluate", {
@@ -82,58 +84,58 @@ export default function MiniNotion() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-12 pt-20 pb-40 animate-in fade-in duration-1000">
-      {/* Premium Header */}
-      <header className="space-y-4">
+    <div className="max-w-3xl mx-auto space-y-16 pt-20 pb-40 animate-in fade-in duration-1000">
+      {/* Tactical Header */}
+      <header className="space-y-6">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-amber-500/10 rounded-xl flex items-center justify-center border border-amber-500/20">
-              <Sparkles className="w-5 h-5 text-amber-500" />
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 bg-black border-2 border-black flex items-center justify-center brutal-shadow-sm rotate-[-2deg]">
+              <Cpu className="w-8 h-8 text-amber-500" />
             </div>
             <div>
-              <h2 className="text-[24px] font-bold mono-doc tracking-tight">
+              <h2 className="text-[28px] font-black mono-doc tracking-tighter uppercase text-black">
                 Strategic Workspace
               </h2>
-              <p className="text-[13px] text-text-subtle inter-ui">Where intuition meets execution.</p>
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 bg-success rounded-full animate-pulse" />
+                <p className="text-[12px] font-bold text-black/60 inter-ui uppercase tracking-widest">Protocol Active: Session 001</p>
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <button 
-              onClick={() => addBlock("text")}
-              className="flex items-center gap-2 px-3 py-1.5 bg-notion-hover/50 hover:bg-notion-hover rounded-lg text-[13px] font-medium text-text-secondary hover:text-text-primary transition-all border border-notion-border/50"
-            >
-              <Plus className="w-4 h-4" />
-              <span>New Block</span>
-            </button>
-          </div>
+          <button 
+            onClick={() => addBlock("text")}
+            className="flex items-center gap-2 px-6 py-3 bg-amber-500 text-black text-[14px] font-black inter-ui brutal-btn uppercase tracking-tight"
+          >
+            <Plus className="w-5 h-5" />
+            <span>NEW BLOCK</span>
+          </button>
         </div>
-        <hr className="border-t border-notion-border/30" />
+        <hr className="border-t-4 border-black" />
       </header>
 
       {/* Editor Surface */}
-      <div className="space-y-2 min-h-[500px]">
+      <div className="space-y-4 min-h-[600px] relative">
         <AnimatePresence initial={false}>
           {blocks.map((block) => (
             <motion.div 
               key={block.id}
               layout
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-              className="group relative flex items-start gap-4 px-4 py-2 hover:bg-notion-hover/20 rounded-xl transition-colors"
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="group relative flex items-start gap-6 px-4 py-3 hover:bg-black/5 transition-all duration-300 border-l-4 border-transparent hover:border-black"
             >
-              {/* Drag & Action Handles */}
-              <div className="absolute -left-6 top-3 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5">
-                <button className="cursor-grab p-1 text-text-subtle/40 hover:text-text-primary transition-colors">
-                  <GripVertical className="w-4 h-4" />
+              {/* Tactical Handles */}
+              <div className="absolute -left-10 top-4 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                <button className="cursor-grab p-1 text-black/20 hover:text-black transition-colors">
+                  <GripVertical className="w-5 h-5" />
                 </button>
-                <div className="w-[1px] h-3 bg-notion-border/30 mx-0.5" />
                 <button 
                   onClick={() => deleteBlock(block.id)}
-                  className="p-1 text-text-subtle/40 hover:text-danger transition-colors"
+                  className="p-1 text-black/20 hover:text-danger transition-colors"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-4 h-4" />
                 </button>
               </div>
 
@@ -143,8 +145,8 @@ export default function MiniNotion() {
                   <input
                     value={block.content}
                     onChange={(e) => updateBlock(block.id, e.target.value)}
-                    placeholder="Heading 2"
-                    className="w-full text-[24px] font-bold mono-doc bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-text-subtle/30"
+                    placeholder="HEADING 02"
+                    className="w-full text-[28px] font-black mono-doc bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-black/10 uppercase tracking-tight text-black"
                   />
                 )}
 
@@ -152,31 +154,33 @@ export default function MiniNotion() {
                   <textarea
                     value={block.content}
                     onChange={(e) => updateBlock(block.id, e.target.value)}
-                    placeholder="Start writing or use '/' for commands..."
-                    className="w-full min-h-[28px] text-[16px] mono-doc bg-transparent border-none outline-none focus:ring-0 p-0 resize-none leading-relaxed placeholder:text-text-subtle/30"
+                    placeholder="ENTER STRATEGIC DATA..."
+                    className="w-full min-h-[32px] text-[17px] font-bold mono-doc bg-transparent border-none outline-none focus:ring-0 p-0 resize-none leading-relaxed placeholder:text-black/10 text-black"
                     rows={Math.max(1, block.content.split('\n').length)}
                   />
                 )}
 
                 {block.type === "todo" && (
-                  <div className="flex items-start gap-3 py-1">
+                  <div className="flex items-start gap-4 py-1">
                     <button 
                       onClick={() => toggleTodo(block.id)}
                       className="mt-1 flex-shrink-0"
                     >
                       {block.checked ? (
-                        <CheckSquare className="w-5 h-5 text-amber-500" />
+                        <div className="w-6 h-6 bg-amber-500 border-2 border-black brutal-shadow-sm flex items-center justify-center">
+                          <CheckSquare className="w-4 h-4 text-black" />
+                        </div>
                       ) : (
-                        <Square className="w-5 h-5 text-text-subtle hover:text-text-primary transition-colors" />
+                        <div className="w-6 h-6 bg-white border-2 border-black brutal-shadow-sm hover:bg-amber-500/20 transition-all" />
                       )}
                     </button>
                     <textarea
                       value={block.content}
                       onChange={(e) => updateBlock(block.id, e.target.value)}
-                      placeholder="To-do item"
+                      placeholder="ACTION ITEM"
                       className={clsx(
-                        "w-full min-h-[24px] text-[16px] mono-doc bg-transparent border-none outline-none focus:ring-0 p-0 resize-none leading-relaxed transition-all",
-                        block.checked ? "text-text-subtle line-through opacity-50" : "text-text-primary"
+                        "w-full min-h-[28px] text-[17px] font-bold mono-doc bg-transparent border-none outline-none focus:ring-0 p-0 resize-none leading-relaxed transition-all",
+                        block.checked ? "text-black/30 line-through decoration-amber-500 decoration-2" : "text-black"
                       )}
                       rows={Math.max(1, block.content.split('\n').length)}
                     />
@@ -184,25 +188,27 @@ export default function MiniNotion() {
                 )}
 
                 {block.type === "callout" && (
-                  <div className="flex items-start gap-4 p-5 bg-amber-500/[0.03] rounded-xl border border-amber-500/10 shadow-sm">
-                    <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-6 p-8 bg-white border-4 border-black brutal-shadow transition-all group-hover:translate-x-[-2px] group-hover:translate-y-[-2px] group-hover:shadow-[8px_8px_0_0_#000]">
+                    <div className="w-10 h-10 bg-amber-500 border-2 border-black flex items-center justify-center shrink-0">
+                      <Zap className="w-6 h-6 text-black" />
+                    </div>
                     <textarea
                       value={block.content}
                       onChange={(e) => updateBlock(block.id, e.target.value)}
-                      placeholder="Insight or tip..."
-                      className="w-full text-[15px] italic mono-doc bg-transparent border-none outline-none focus:ring-0 p-0 resize-none leading-relaxed text-text-secondary"
+                      placeholder="TACTICAL INSIGHT..."
+                      className="w-full text-[16px] font-black uppercase mono-doc bg-transparent border-none outline-none focus:ring-0 p-0 resize-none leading-relaxed text-black"
                       rows={Math.max(1, block.content.split('\n').length)}
                     />
                   </div>
                 )}
 
                 {block.type === "table" && (
-                  <div className="my-2 overflow-hidden border border-notion-border/50 rounded-xl shadow-sm bg-notion-bg">
+                  <div className="my-4 overflow-hidden border-4 border-black brutal-shadow bg-white">
                     <table className="w-full border-collapse">
                       <thead>
-                        <tr className="bg-notion-hover/30">
+                        <tr className="bg-black">
                           {Array.isArray(block.content[0]) && block.content[0].map((header: string, hIdx: number) => (
-                            <th key={hIdx} className="border-r border-notion-border/30 last:border-0 p-0">
+                            <th key={hIdx} className="border-r-2 border-white/20 last:border-0 p-0">
                               <input
                                 value={header}
                                 onChange={(e) => {
@@ -210,7 +216,8 @@ export default function MiniNotion() {
                                   newContent[0][hIdx] = e.target.value;
                                   updateBlock(block.id, newContent);
                                 }}
-                                className="w-full px-4 py-2.5 text-[12px] font-bold uppercase tracking-wider mono-doc bg-transparent border-none outline-none focus:bg-amber-500/5 text-text-secondary"
+                                className="w-full px-6 py-4 text-[12px] font-black uppercase tracking-widest mono-doc bg-transparent border-none outline-none focus:bg-amber-500/10 text-white placeholder:text-white/30"
+                                placeholder="COL HEADER"
                               />
                             </th>
                           ))}
@@ -218,9 +225,9 @@ export default function MiniNotion() {
                       </thead>
                       <tbody>
                         {Array.isArray(block.content) && block.content.slice(1).map((row: any, rIdx: number) => (
-                          <tr key={rIdx} className="border-t border-notion-border/30 hover:bg-notion-hover/10 transition-colors">
+                          <tr key={rIdx} className="border-t-2 border-black hover:bg-amber-500/5 transition-colors">
                             {Array.isArray(row) && row.map((cell: string, cIdx: number) => (
-                              <td key={cIdx} className="border-r border-notion-border/30 last:border-0 p-0">
+                              <td key={cIdx} className="border-r-2 border-black last:border-0 p-0">
                                 <input
                                   value={cell}
                                   onChange={(e) => {
@@ -228,7 +235,7 @@ export default function MiniNotion() {
                                     newContent[rIdx + 1][cIdx] = e.target.value;
                                     updateBlock(block.id, newContent);
                                   }}
-                                  className="w-full px-4 py-3 text-[14px] mono-doc bg-transparent border-none outline-none focus:bg-amber-500/5"
+                                  className="w-full px-6 py-4 text-[15px] font-bold mono-doc bg-transparent border-none outline-none focus:bg-amber-500/10 text-black"
                                 />
                               </td>
                             ))}
@@ -242,39 +249,39 @@ export default function MiniNotion() {
                         newContent.push(new Array(block.content[0].length).fill(""));
                         updateBlock(block.id, newContent);
                       }}
-                      className="w-full py-2 text-[11px] font-bold text-text-subtle hover:text-text-primary bg-notion-hover/20 hover:bg-notion-hover/40 transition-all uppercase tracking-widest border-t border-notion-border/30"
+                      className="w-full py-4 text-[12px] font-black text-black hover:bg-amber-500 transition-all uppercase tracking-widest border-t-2 border-black"
                     >
-                      + Add Row
+                      + ADD ROW
                     </button>
                   </div>
                 )}
               </div>
 
-              {/* AI Sparkle */}
+              {/* Tactical AI Intel */}
               {block.type !== "table" && (
                 <button 
                   onClick={() => aiExpand(block.id)}
-                  className="mt-1 opacity-0 group-hover:opacity-100 transition-all p-2 hover:bg-amber-500/10 rounded-lg text-amber-500/40 hover:text-amber-500 hover:shadow-[0_0_15px_rgba(245,158,11,0.2)]"
-                  title="Strategic Expansion"
+                  className="mt-1 opacity-0 group-hover:opacity-100 transition-all p-3 bg-white border-2 border-black brutal-shadow-sm hover:bg-amber-500 text-black"
+                  title="ANALYSE DEPTH"
                 >
-                  <Sparkles className="w-4 h-4" />
+                  <PenLine className="w-5 h-5" />
                 </button>
               )}
             </motion.div>
           ))}
         </AnimatePresence>
 
-        {/* Floating Action Bar */}
+        {/* Floating Tactical Bar */}
         <div className="fixed bottom-12 left-1/2 -translate-x-1/2 z-50">
-          <div className="flex items-center gap-1 p-1.5 bg-[#1F1F1F] border border-[#333333] shadow-2xl rounded-2xl backdrop-blur-xl">
-            <ToolbarButton icon={Type} label="Text" onClick={() => addBlock("text")} />
-            <ToolbarButton icon={Heading2} label="Heading" onClick={() => addBlock("h2")} />
-            <ToolbarButton icon={ListTodo} label="To-do" onClick={() => addBlock("todo")} />
-            <ToolbarButton icon={TableIcon} label="Table" onClick={() => addBlock("table")} />
-            <ToolbarButton icon={AlertCircle} label="Callout" onClick={() => addBlock("callout")} />
-            <div className="w-[1px] h-4 bg-white/10 mx-2" />
-            <button className="p-2 hover:bg-notion-hover rounded-xl text-text-subtle transition-colors">
-              <MoreVertical className="w-4 h-4" />
+          <div className="flex items-center gap-2 p-3 bg-white border-4 border-black brutal-shadow rounded-none">
+            <ToolbarButton icon={Type} label="TEXT" onClick={() => addBlock("text")} />
+            <ToolbarButton icon={Heading2} label="HEAD" onClick={() => addBlock("h2")} />
+            <ToolbarButton icon={ListTodo} label="TODO" onClick={() => addBlock("todo")} />
+            <ToolbarButton icon={TableIcon} label="DATA" onClick={() => addBlock("table")} />
+            <ToolbarButton icon={AlertCircle} label="NOTE" onClick={() => addBlock("callout")} />
+            <div className="w-[3px] h-8 bg-black mx-2" />
+            <button className="p-2.5 hover:bg-black hover:text-white transition-all border-2 border-transparent hover:border-black">
+              <MoreVertical className="w-5 h-5" />
             </button>
           </div>
         </div>
@@ -287,10 +294,10 @@ function ToolbarButton({ icon: Icon, label, onClick }: { icon: any; label: strin
   return (
     <button 
       onClick={onClick}
-      className="group relative p-2.5 hover:bg-notion-hover rounded-xl transition-all flex flex-col items-center gap-1"
+      className="group relative p-3 hover:bg-amber-500 border-2 border-transparent hover:border-black transition-all flex flex-col items-center gap-1"
     >
-      <Icon className="w-5 h-5 text-text-secondary group-hover:text-amber-500 transition-colors" />
-      <span className="absolute -top-10 scale-0 group-hover:scale-100 px-2 py-1 bg-[#1F1F1F] border border-[#333333] text-[11px] font-bold text-white rounded-md transition-all">
+      <Icon className="w-6 h-6 text-black transition-colors" />
+      <span className="absolute -top-14 scale-0 group-hover:scale-100 px-4 py-2 bg-black text-white text-[12px] font-black transition-all brutal-shadow-sm whitespace-nowrap uppercase tracking-widest">
         {label}
       </span>
     </button>

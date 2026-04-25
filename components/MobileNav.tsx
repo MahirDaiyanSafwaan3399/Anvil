@@ -21,14 +21,14 @@ export default function MobileNav() {
   };
 
   return (
-    <div className="md:hidden flex items-center justify-between px-4 py-3 bg-[#1F1F1F] border-b border-[#333333]/50 shrink-0">
-      <Link href="/" className="text-[14px] font-bold text-amber-500 inter-ui tracking-tight">
+    <div className="md:hidden flex items-center justify-between px-6 py-4 bg-notion-sidebar border-b-2 border-black shrink-0">
+      <Link href="/" className="text-[16px] font-black text-black inter-ui tracking-tighter uppercase">
         ANVIL
       </Link>
       
       <button 
         onClick={toggleSidebar}
-        className="p-2 hover:bg-notion-hover rounded-md text-text-secondary"
+        className="p-2 hover:bg-amber-500 rounded-none text-black border-2 border-black brutal-shadow-sm"
       >
         <Menu className="w-5 h-5" />
       </button>

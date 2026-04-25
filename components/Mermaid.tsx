@@ -1,18 +1,27 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import mermaid from "mermaid";
 
 mermaid.initialize({
-  startOnLoad: true,
-  theme: "dark",
+  startOnLoad: false,
+  theme: "base",
+  securityLevel: "loose",
   themeVariables: {
-    primaryColor: "#F97316",
-    primaryTextColor: "#E8E8E8",
-    primaryBorderColor: "#333333",
-    lineColor: "#A8A8A8",
-    secondaryColor: "#252525",
-    tertiaryColor: "#1F1F1F",
+    primaryColor: "#FF6B00",
+    primaryTextColor: "#000000",
+    primaryBorderColor: "#000000",
+    lineColor: "#000000",
+    secondaryColor: "#ffffffff",
+    tertiaryColor: "#F5F2ED",
+    mainBkg: "#FFFFFF",
+    nodeBorder: "#000000",
+    fontFamily: "var(--font-space-mono)",
+    fontSize: "14px",
+    textColor: "#000000",
+    edgeLabelBackground: "#000000ff",
+    nodeTextColor: "#000000",
+    labelTextColor: "#000000",
   },
   flowchart: {
     useMaxWidth: true,
@@ -22,29 +31,60 @@ mermaid.initialize({
 });
 
 export default function Mermaid({ chart }: { chart: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const cleanChart = chart.replace(/```mermaid/g, "").replace(/```/g, "").trim();
+  const [svg, setSvg] = useState<string>("");
+  const [error, setError] = useState<string | null>(null);
+  const isInitialMount = useRef(true);
+
+  const cleanChart = chart
+    .replace(/```mermaid/g, "")
+    .replace(/```/g, "")
+    .trim();
 
   useEffect(() => {
-    if (ref.current && cleanChart) {
+    let isCancelled = false;
+
+    async function renderChart() {
+      if (!cleanChart) return;
+
       try {
-        mermaid.contentLoaded();
-        // Force re-render for dynamic content
-        ref.current.removeAttribute("data-processed");
-        mermaid.init(undefined, ref.current);
-      } catch (e) {
-        console.error("Mermaid rendering failed:", e);
+        setError(null);
+        // Generate a unique ID for each render to avoid conflicts
+        const id = `mermaid-${Math.random().toString(36).substr(2, 9)}`;
+        
+        // mermaid.render returns an object with svg and bindFunctions
+        const { svg: renderedSvg } = await mermaid.render(id, cleanChart);
+        
+        if (!isCancelled) {
+          setSvg(renderedSvg);
+        }
+      } catch (err) {
+        console.error("Mermaid rendering failed:", err);
+        if (!isCancelled) {
+          setError("Failed to render roadmap diagram");
+        }
       }
     }
+
+    renderChart();
+
+    return () => {
+      isCancelled = true;
+    };
   }, [cleanChart]);
+
+  if (error) {
+    return (
+      <div className="p-6 bg-danger/5 border-2 border-black brutal-shadow-sm text-danger mono-doc text-[13px]">
+        {error}
+        <pre className="mt-2 text-[11px] overflow-auto max-h-[100px]">{cleanChart}</pre>
+      </div>
+    );
+  }
 
   return (
     <div 
-      key={cleanChart}
-      className="mermaid bg-[#1F1F1F] p-6 rounded-[4px] border border-[#333333]/50 overflow-hidden min-h-[100px] flex items-center justify-center" 
-      ref={ref}
-    >
-      {cleanChart}
-    </div>
+      className="mermaid-container w-full bg-white p-6 border-2 border-black brutal-shadow-sm overflow-hidden min-h-[200px] flex items-center justify-center"
+      dangerouslySetInnerHTML={{ __html: svg }}
+    />
   );
 }

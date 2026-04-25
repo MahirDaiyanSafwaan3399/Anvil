@@ -153,8 +153,8 @@ export default function ValidatePage() {
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Untitled Idea"
-          className="w-full text-[40px] font-bold mono-doc placeholder:text-text-subtle bg-transparent border-none outline-none focus:ring-0 p-0"
+          placeholder="ENTER IDEA NAME"
+          className="w-full text-[40px] font-black mono-doc placeholder:text-text-placeholder bg-transparent border-none outline-none focus:ring-0 p-0 uppercase"
         />
       </div>
 
@@ -177,12 +177,12 @@ export default function ValidatePage() {
             </p>
             <textarea
               placeholder="One sentence. No jargon. If your grandmother can't understand it, rewrite it."
-              className="w-full min-h-[80px] py-2 text-[18px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all resize-none"
+              className="w-full min-h-[80px] py-2 text-[18px] font-medium mono-doc border-b-2 border-black focus:bg-amber-500/5 transition-all resize-none"
               value={brief.product}
               onChange={(e) => handleBriefChange("product", e.target.value)}
               disabled={currentStage !== "brief"}
             />
-            <p className={clsx("text-[10px] mono-doc", brief.product.length >= 40 ? "text-success" : "text-text-placeholder")}>
+            <p className={clsx("text-[10px] mono-doc font-bold", brief.product.length >= 40 ? "text-success" : "text-text-placeholder")}>
               {brief.product.length} / 40 characters minimum
             </p>
           </div>
@@ -193,7 +193,7 @@ export default function ValidatePage() {
             </p>
             <textarea
               placeholder="Be specific. 'Everyone' is not an answer."
-              className="w-full min-h-[80px] py-2 text-[18px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all resize-none"
+              className="w-full min-h-[80px] py-2 text-[18px] font-medium mono-doc border-b-2 border-black focus:bg-amber-500/5 transition-all resize-none"
               value={brief.audience}
               onChange={(e) => handleBriefChange("audience", e.target.value)}
               disabled={currentStage !== "brief"}
@@ -209,7 +209,7 @@ export default function ValidatePage() {
             </p>
             <textarea
               placeholder="Describe the pain, not the solution."
-              className="w-full min-h-[80px] py-2 text-[18px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all resize-none"
+              className="w-full min-h-[80px] py-2 text-[18px] font-medium mono-doc border-b-2 border-black focus:bg-amber-500/5 transition-all resize-none"
               value={brief.problem}
               onChange={(e) => handleBriefChange("problem", e.target.value)}
               disabled={currentStage !== "brief"}
@@ -225,7 +225,7 @@ export default function ValidatePage() {
             </p>
             <input
               placeholder="Your name or handle"
-              className="w-full py-2 text-[18px] mono-doc border-b border-notion-border focus:border-amber-500/50 transition-all"
+              className="w-full py-2 text-[18px] font-medium mono-doc border-b-2 border-black focus:bg-amber-500/5 transition-all"
               value={brief.name}
               onChange={(e) => handleBriefChange("name", e.target.value)}
               disabled={currentStage !== "brief"}
@@ -236,9 +236,9 @@ export default function ValidatePage() {
             <button
               onClick={handleBriefSubmit}
               disabled={isGeneratingQuestions}
-              className="w-full py-3 bg-amber-500 text-notion-bg text-[14px] font-bold inter-ui rounded-[4px] hover:bg-amber-600 transition-all animate-in fade-in slide-in-from-bottom-4 disabled:opacity-50"
+              className="w-full py-4 bg-amber-500 text-black text-[16px] font-black inter-ui brutal-btn uppercase tracking-tight animate-in fade-in slide-in-from-bottom-4 disabled:opacity-50"
             >
-              {isGeneratingQuestions ? "Analyzing sector & tailoring questions..." : "Begin Validation →"}
+              {isGeneratingQuestions ? "ANALYZING SECTOR..." : "BEGIN VALIDATION →"}
             </button>
           )}
         </div>
@@ -306,9 +306,9 @@ export default function ValidatePage() {
             {validated["market3"] && currentStage === "market" && (
               <button
                 onClick={() => setCurrentStage("business")}
-                className="w-full py-3 bg-amber-500 text-notion-bg text-[14px] font-bold inter-ui rounded-[4px] hover:bg-amber-600 transition-all animate-in fade-in"
+                className="w-full py-4 bg-amber-500 text-black text-[16px] font-black inter-ui brutal-btn uppercase tracking-tight animate-in fade-in"
               >
-                Continue to Business Viability →
+                CONTINUE TO BUSINESS VIABILITY →
               </button>
             )}
           </div>
@@ -367,9 +367,9 @@ export default function ValidatePage() {
             {validated["business3"] && currentStage === "business" && (
               <button
                 onClick={() => setCurrentStage("founder")}
-                className="w-full py-3 bg-amber-500 text-notion-bg text-[14px] font-bold inter-ui rounded-[4px] hover:bg-amber-600 transition-all animate-in fade-in"
+                className="w-full py-4 bg-amber-500 text-black text-[16px] font-black inter-ui brutal-btn uppercase tracking-tight animate-in fade-in"
               >
-                Continue to Founder Fit →
+                CONTINUE TO FOUNDER FIT →
               </button>
             )}
           </div>
@@ -421,9 +421,9 @@ export default function ValidatePage() {
                 generateRoadmap();
               }}
               disabled={isGenerating}
-              className="w-full py-4 bg-amber-500 text-notion-bg text-[16px] font-bold inter-ui rounded-[4px] hover:bg-amber-600 transition-all animate-in fade-in"
+              className="w-full py-5 bg-amber-500 text-black text-[18px] font-black inter-ui brutal-btn uppercase tracking-tight animate-in fade-in"
             >
-              {isGenerating ? "Building your roadmap..." : "Generate My Roadmap →"}
+              {isGenerating ? "BUILDING ROADMAP..." : "GENERATE MY ROADMAP →"}
             </button>
           )}
         </div>

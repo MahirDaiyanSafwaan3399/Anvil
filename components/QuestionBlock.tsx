@@ -64,16 +64,16 @@ export default function QuestionBlock({
           placeholder={placeholder}
           disabled={result?.status === "VALIDATED" || isSubmitting}
           className={clsx(
-            "w-full min-h-[160px] py-2 text-[18px] mono-doc resize-none border-b border-transparent transition-all",
-            "focus:border-amber-500/50 placeholder:text-text-placeholder",
-            result?.status === "VALIDATED" && "text-text-secondary cursor-default"
+            "w-full min-h-[160px] py-2 text-[18px] mono-doc resize-none border-b-2 border-black transition-all bg-transparent",
+            "focus:bg-amber-500/5 placeholder:text-text-placeholder",
+            result?.status === "VALIDATED" && "text-text-secondary cursor-default bg-notion-hover/5 border-dashed"
           )}
         />
         
         {result?.status !== "VALIDATED" && (
-          <div className="flex items-center justify-between mt-2">
+          <div className="flex items-center justify-between mt-4">
             <span className={clsx(
-              "text-[12px] mono-doc",
+              "text-[12px] mono-doc font-bold",
               wordCount === 0 ? "text-text-placeholder" : 
               wordCount < minWords ? "text-amber-500" : "text-success"
             )}>
@@ -83,14 +83,14 @@ export default function QuestionBlock({
             {isMinMet && !isSubmitting && (
               <button
                 onClick={handleSubmit}
-                className="px-4 py-2 bg-amber-500/10 text-amber-500 text-[13px] font-bold inter-ui rounded-[4px] hover:bg-amber-500 hover:text-notion-bg transition-all animate-in fade-in slide-in-from-bottom-2"
+                className="px-6 py-2 bg-amber-500 text-black text-[14px] font-black inter-ui brutal-btn uppercase tracking-tight animate-in fade-in slide-in-from-bottom-2"
               >
                 SUBMIT ANSWER
               </button>
             )}
 
             {isSubmitting && (
-              <span className="text-[13px] text-amber-500 mono-doc animate-pulse">
+              <span className="text-[14px] text-black font-black mono-doc animate-pulse">
                 EVALUATING...
               </span>
             )}

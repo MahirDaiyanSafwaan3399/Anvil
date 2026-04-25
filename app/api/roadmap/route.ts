@@ -28,7 +28,15 @@ Respond ONLY with a JSON object in the following format:
   "mermaidFlow": "string (Valid Mermaid.js flowchart syntax: graph TD; A[Start] --> B[...])",
   "marketInsights": {
     "competitorStrategies": "string (brutal analysis of what incumbents do to win)",
-    "marketGap": "string (the specific opening the founder can exploit)"
+    "marketGap": "string (the specific opening the founder can exploit)",
+    "competitorTable": [
+      {
+        "competitor": "string",
+        "strategy": "string",
+        "weakness": "string",
+        "ourManeuver": "string"
+      }
+    ]
   },
   "phases": [
     {
@@ -73,8 +81,10 @@ Rules for Mermaid:
 1. Start with 'graph TD;'.
 2. Use ONLY simple alphanumeric IDs (e.g., A, B, C).
 3. YOU MUST use double quotes for EVERY label: A["Label Here"] --> B["Next Step"].
-4. Avoid any special characters like &, #, (, ) inside labels.
-5. Do not use Markdown backticks.
+4. Labels must be PUNCHY and ACTION-ORIENTED (max 4 words). Use UPPERCASE for impact.
+5. Avoid any special characters like &, #, (, ) inside labels.
+6. Do not use Markdown backticks.
+7. Use style commands to color nodes: style A fill:#FF6B00,stroke:#000,stroke-width:4px;
 Ensure the strategic advice is advanced and actionable.`;
 
     const result = await model.generateContent(prompt);

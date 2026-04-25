@@ -16,8 +16,8 @@ export default function ScoreBar({ label, score }: ScoreBarProps) {
         {Array.from({ length: bars }).map((_, i) => (
           <div
             key={i}
-            className={`h-4 flex-1 ${
-              i < activeBars ? "bg-amber-500" : "bg-notion-border"
+            className={`h-5 flex-1 border-2 border-black ${
+              i < activeBars ? "bg-amber-500" : "bg-white"
             }`}
           />
         ))}

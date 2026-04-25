@@ -34,10 +34,10 @@ const SidebarItem = ({
   <Link
     href={href}
     className={clsx(
-      "group flex items-center justify-between px-3 py-1.5 rounded-[4px] text-[13px] transition-all duration-200 inter-ui font-medium",
+      "group flex items-center justify-between px-3 py-2 rounded-none text-[14px] transition-all duration-100 inter-ui font-bold uppercase tracking-tight",
       active
-        ? "bg-notion-active text-text-primary shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]"
-        : "text-text-secondary hover:bg-notion-hover hover:text-text-primary"
+        ? "bg-amber-500 text-black border-2 border-black brutal-shadow-sm"
+        : "text-text-secondary hover:bg-notion-hover hover:text-text-primary border-2 border-transparent"
     )}
   >
     <div className="flex items-center gap-2.5">
@@ -81,19 +81,19 @@ export default function Sidebar() {
       )}
 
       <aside className={clsx(
-        "fixed md:static inset-y-0 left-0 z-50 w-[240px] bg-[#1F1F1F] border-r border-[#333333]/50 flex flex-col shrink-0 transition-transform duration-300 md:translate-x-0",
+        "fixed md:static inset-y-0 left-0 z-50 w-[260px] bg-notion-sidebar border-r-4 border-black flex flex-col shrink-0 transition-transform duration-300 md:translate-x-0",
         isMobileOpen ? "translate-x-0" : "-translate-x-full"
       )}>
         {/* Profile / Workspace Header */}
-        <div className="p-3 mb-2 group cursor-pointer hover:bg-notion-hover/50 transition-colors">
+        <div className="p-4 mb-4 border-b-2 border-black group cursor-pointer hover:bg-notion-hover transition-colors">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-6 h-6 bg-amber-500 rounded-[4px] flex items-center justify-center text-notion-bg text-[12px] font-bold">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-amber-500 border-2 border-black flex items-center justify-center text-black text-[14px] font-black brutal-shadow-sm">
                 M
               </div>
               <div className="flex flex-col">
-                <span className="text-[13px] font-semibold text-text-primary inter-ui leading-none">Mahir&apos;s Lab</span>
-                <span className="text-[10px] text-text-subtle inter-ui mt-1">Founder Plan</span>
+                <span className="text-[14px] font-black text-text-primary inter-ui uppercase tracking-tight">Mahir&apos;s Lab</span>
+                <span className="text-[11px] font-bold text-text-subtle inter-ui">PRO FOUNDER</span>
               </div>
             </div>
             <button

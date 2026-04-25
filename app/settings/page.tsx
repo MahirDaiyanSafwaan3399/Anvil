@@ -42,18 +42,18 @@ export default function SettingsPage() {
   const [showKey, setShowKey] = useState(false);
 
   return (
-    <div className="max-w-3xl mx-auto space-y-16 animate-in fade-in slide-in-from-bottom-8 duration-700">
+    <div className="max-w-[720px] mx-auto space-y-16 animate-in fade-in slide-in-from-bottom-8 duration-700">
       <header className="space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-amber-500/10 rounded-xl flex items-center justify-center border border-amber-500/20">
-            <SettingsIcon className="w-5 h-5 text-amber-500" />
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 bg-amber-500 border-2 border-black flex items-center justify-center brutal-shadow-sm">
+            <SettingsIcon className="w-6 h-6 text-black" />
           </div>
           <div>
-            <h1 className="text-[28px] font-bold mono-doc tracking-tight">System Configuration</h1>
-            <p className="text-[14px] text-text-subtle inter-ui">Manage your environment and validation parameters.</p>
+            <h1 className="text-[28px] font-black mono-doc tracking-tight uppercase">System Configuration</h1>
+            <p className="text-[14px] text-text-subtle font-bold inter-ui">Manage your environment and validation parameters.</p>
           </div>
         </div>
-        <hr className="border-t border-notion-border/30" />
+        <hr className="border-t-2 border-black" />
       </header>
 
       <div className="space-y-12 pb-40">

@@ -28,7 +28,7 @@ const StatCard = ({ icon: Icon, label, value, color }: { icon: any, label: strin
 
 export default function ProfilePage() {
   return (
-    <div className="max-w-4xl mx-auto space-y-16 animate-in fade-in slide-in-from-bottom-8 duration-700 pb-40">
+    <div className="max-w-[720px] mx-auto space-y-16 animate-in fade-in slide-in-from-bottom-8 duration-700 pb-40">
       {/* Profile Header */}
       <section className="flex flex-col md:flex-row items-start md:items-end gap-8">
         <div className="relative group">
